@@ -2,6 +2,20 @@
 
 A Django-based calendar application for sports clubs with recurring and non-recurring events, team tagging, and RSVP functionality.
 
+## Screenshots
+
+**Monthly calendar** with team colours, a rescheduled training (Thu 10) and cancelled dates (24 and 31):
+
+![Monthly calendar view with team-coloured events and cancelled occurrences](docs/screenshots/calendar.png)
+
+| Event details with RSVPs, comments and a guest | Participant limit with waitlist |
+|---|---|
+| ![Event detail page listing coming, maybe and not-coming responses](docs/screenshots/event-detail.png) | ![Match with a participant cap where the last RSVP is on the waitlist](docs/screenshots/waitlist.png) |
+
+| Dark mode | Upcoming events on mobile | Mobile, dark |
+|---|---|---|
+| ![Monthly calendar in dark mode](docs/screenshots/calendar-dark.png) | ![Upcoming events list on a phone](docs/screenshots/mobile-upcoming.png) | ![Upcoming events list on a phone in dark mode](docs/screenshots/mobile-upcoming-dark.png) |
+
 ## Features
 
 - **Calendar View**: Monthly calendar showing all events
