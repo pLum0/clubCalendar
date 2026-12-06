@@ -40,11 +40,12 @@ Admin credentials are configured via environment variables (see below). Default 
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `DEBUG` | Enable debug mode | `False` |
+| `DEBUG` | Enable debug mode (`1`, `true`, `yes` or `on`) | `False` |
 | `SECRET_KEY` | Django secret key | (change in production!) |
 | `SITE_NAME` | Name displayed in header and title | `Sports Club Calendar` |
 | `SITE_LOGO` | Path to logo image | (empty) |
-| `SITE_URL` | Full URL of your site (used for notification links and CSRF) | (empty) |
+| `SITE_URL` | Full URL of your site as opened in the browser (used for notification links, CSRF and the allowed host). Requests for any other host get `Bad Request (400)` | (empty: any host accepted) |
+| `ALLOWED_HOSTS` | Comma-separated extra hostnames to accept besides the one in `SITE_URL` (e.g. a LAN IP) | (empty) |
 | `SECRET_PATH` | Optional path prefix for all URLs | (empty) |
 | `DJANGO_ADMIN_USERNAME` | Admin username | `admin` |
 | `DJANGO_ADMIN_EMAIL` | Admin email | `admin@example.com` |

@@ -12,16 +12,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-dev-key-change-in-production')
 
-DEBUG = os.environ.get('DEBUG', '1') == '1'
+DEBUG = os.environ.get('DEBUG', '').strip().lower() in ('1', 'true', 'yes', 'on')
 
 SITE_NAME = os.environ.get('SITE_NAME', 'Sports Club Calendar')
 SITE_LOGO = os.environ.get('SITE_LOGO', '')
 SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
 SECRET_PATH = os.environ.get('SECRET_PATH', '').strip('/')
 
+# Extra hostnames accepted besides the one in SITE_URL (e.g. a LAN IP or localhost).
+EXTRA_ALLOWED_HOSTS = [
+    host.strip() for host in os.environ.get('ALLOWED_HOSTS', '').split(',') if host.strip()
+]
+
 if SITE_URL:
     CSRF_TRUSTED_ORIGINS = [SITE_URL]
-    ALLOWED_HOSTS = [urlparse(SITE_URL).hostname]
+    ALLOWED_HOSTS = [urlparse(SITE_URL).hostname, *EXTRA_ALLOWED_HOSTS]
+elif EXTRA_ALLOWED_HOSTS:
+    CSRF_TRUSTED_ORIGINS = []
+    ALLOWED_HOSTS = EXTRA_ALLOWED_HOSTS
 else:
     CSRF_TRUSTED_ORIGINS = []
     ALLOWED_HOSTS = ['*']
@@ -145,6 +153,20 @@ if SECRET_PATH:
     LANGUAGE_COOKIE_PATH = f'/{SECRET_PATH}/'
 else:
     LOGIN_URL = '/admin/'
+
+# Without this, Django only logs to the console when DEBUG is on, so a rejected
+# Host header (DisallowedHost, "Bad Request (400)") leaves no trace in the logs.
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler'},
+    },
+    'loggers': {
+        'django.request': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+        'django.security': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+    },
+}
 
 if not DEBUG:
     SESSION_COOKIE_SECURE = True

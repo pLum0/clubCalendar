@@ -36,4 +36,4 @@ ENTRYPOINT ["/app/docker-entrypoint.sh"]
 # budget. Threads are what make a generous value cheap -- a request sitting on
 # one no longer holds up the others, so this only has to be high enough to still
 # catch a genuinely hung worker.
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--worker-class", "gthread", "--workers", "1", "--threads", "8", "--timeout", "300", "calendar_project.wsgi:application"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--access-logfile", "-", "--worker-class", "gthread", "--workers", "1", "--threads", "8", "--timeout", "300", "calendar_project.wsgi:application"]
